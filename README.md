@@ -1,0 +1,104 @@
+# Kleinanzeigen Listings MCP Server
+
+[![npm version](https://img.shields.io/npm/v/@mambalabsdev/mcp-kleinanzeigen-listings)](https://www.npmjs.com/package/@mambalabsdev/mcp-kleinanzeigen-listings) [![license](https://img.shields.io/github/license/mambalabsdev/mcp-kleinanzeigen-listings)](https://github.com/mambalabsdev/mcp-kleinanzeigen-listings/blob/main/LICENSE)
+
+An MCP server for the Mamba Labs Kleinanzeigen Listings actor on Apify. Kleinanzeigen.de listings by keyword or search URL, with price, location, and date.
+
+## What's Inside
+
+- [What it does](#what-it-does)
+- [Quick start](#quick-start)
+- [Prerequisites](#prerequisites)
+- [Example prompts](#example-prompts)
+- [Tool](#tool)
+- [Inputs](#inputs)
+- [Pricing](#pricing)
+- [Full actor documentation](#full-actor-documentation)
+- [License](#license)
+
+## What it does
+
+Give search terms or Kleinanzeigen.de search URLs. The actor reads the public search result pages and returns one row per listing: title, description snippet, price, VB flag, old price, postal code, city, area, posted date, shipping and pickup flags, top and wanted ad flags, tags such as mileage, photo count, first photo, and link. The site links 5 result pages per search, so a search returns up to 125 listings plus top ads. Seller names and contact details are not read.
+
+All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
+
+## Quick start
+
+You need Node.js 18 or newer and an Apify account with an API token.
+
+Add this to your Claude Desktop config (`claude_desktop_config.json`), Cursor, or any MCP client:
+
+```json
+{
+  "mcpServers": {
+    "mamba-kleinanzeigen-listings": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-kleinanzeigen-listings"
+      ],
+      "env": {
+        "APIFY_TOKEN": "your-apify-token"
+      }
+    }
+  }
+}
+```
+
+Restart the client. The `search_kleinanzeigen_listings` tool appears.
+
+## Prerequisites
+
+- Node.js 18 or newer.
+- An Apify API token from [console.apify.com/account/integrations](https://console.apify.com/account/integrations), set as `APIFY_TOKEN`. The server lists its tool without a token; a call needs one.
+
+## Example prompts
+
+- "Find used bikes for sale on Kleinanzeigen with prices and postal codes."
+- "List the newest sofa listings in Berlin from this Kleinanzeigen search URL."
+- "Track VW Golf prices on Kleinanzeigen."
+
+## Tool
+
+`search_kleinanzeigen_listings`. One tool. Example arguments:
+
+```json
+{
+  "search_terms": [
+    "fahrrad"
+  ],
+  "max_listings_per_search": 50
+}
+```
+
+## Inputs
+
+Every buyer facing input of the actor. Omitted inputs take the actor's own defaults.
+
+| Input | Type | Required | Description |
+|---|---|---|---|
+| `search_terms` | array | no | Keywords to search all of Germany for, for example fahrrad or sofa. Each term is one search. One term per line. In Clay, put the column inside a one item list. |
+| `search_urls` | array | no | Kleinanzeigen search result URLs copied from your browser after you set a location, radius, category, or price filter, for example https://www.kleinanzeigen.de/s-berlin/sofa/k0l3331. Ad pages are not accepted. |
+| `max_listings_per_search` | number | no | At most this many listings per search term or URL, up to 125 (Kleinanzeigen links 5 result pages of 25 per search). Default 50. |
+| `include_top_ads` | boolean | no | yes (default) keeps the paid top ads Kleinanzeigen pins to the result pages, flagged is_top_ad; no skips them for free. |
+| `include_wanted_ads` | boolean | no | yes (default) keeps requests to buy, flagged is_wanted_ad; no skips them for free. |
+| `max_charge_usd` | string | no | Optional. The run stops before a charge that would pass this amount. Summary rows are always returned. |
+
+## Pricing
+
+Pay per event on Apify, billed to your Apify account. Prices in USD.
+
+| Event | Free plan | Bronze | Silver | Gold |
+|---|---|---|---|---|
+| `listing-row`, one listing | $0.002 | $0.0019 | $0.0018 | $0.0017 |
+| `apify-actor-start`, per run start | $0.005 | $0.005 | $0.005 | $0.005 |
+
+Searches with no listing, repeats across searches, filtered top or wanted ads, refused pages, and refused input are free. Mamba Labs pays the platform costs of the run, Apify proxy traffic included.
+
+## Full actor documentation
+
+[apify.com/mambalabs/kleinanzeigen-listings](https://apify.com/mambalabs/kleinanzeigen-listings)
+
+## License
+
+MIT. See [LICENSE](LICENSE).

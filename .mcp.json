@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mamba-kleinanzeigen-listings": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-kleinanzeigen-listings"
+      ],
+      "env": {
+        "APIFY_TOKEN": "your-apify-token"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "mcp-kleinanzeigen-listings",
+  "displayName": "Kleinanzeigen Listings",
+  "version": "1.0.0",
+  "description": "MCP server for Kleinanzeigen Listings. Kleinanzeigen.de listings by keyword or search URL, with price and location. Runs on Apify.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com"
+  },
+  "homepage": "https://mambabuilt.com",
+  "repository": "https://github.com/mambalabsdev/mcp-kleinanzeigen-listings",
+  "license": "MIT",
+  "category": "productivity",
+  "tags": [
+    "kleinanzeigen",
+    "kleinanzeigen scraper",
+    "ebay kleinanzeigen",
+    "german classifieds",
+    "classified ads",
+    "price monitoring"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kleinanzeigen",
+    "kleinanzeigen scraper",
+    "ebay kleinanzeigen",
+    "german classifieds",
+    "classified ads",
+    "price monitoring"
+  ],
+  "mcpServers": ".mcp.json"
+}
