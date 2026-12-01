@@ -1,7 +1,7 @@
 {
   "name": "mcp-kleinanzeigen-listings",
   "displayName": "Kleinanzeigen Listings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for Kleinanzeigen Listings. Kleinanzeigen.de listings by keyword or search URL, with price and location. Runs on Apify.",
   "author": {
     "name": "Mamba Labs",
