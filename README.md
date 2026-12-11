@@ -82,6 +82,8 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `max_listings_per_search` | number | no | At most this many listings per search term or URL, up to 125 (Kleinanzeigen links 5 result pages of 25 per search). Default 50. |
 | `include_top_ads` | boolean | no | yes (default) keeps the paid top ads Kleinanzeigen pins to the result pages, flagged is_top_ad; no skips them for free. |
 | `include_wanted_ads` | boolean | no | yes (default) keeps requests to buy, flagged is_wanted_ad; no skips them for free. |
+| `track_prices` | boolean | no | yes keeps a price history by ad ID in a key-value store in your own Apify account, so a later run returns previous_price_eur, price_change_pct, and first_seen_at for each listing it saw before. No extra charge. Default no. |
+| `state_key` | string | no | Names the price history, so separate schedules keep separate histories. Letters, numbers, and dashes, up to 30. Default default. |
 | `max_charge_usd` | string | no | Optional. The run stops before a charge that would pass this amount. Summary rows are always returned. |
 
 ## Pricing
