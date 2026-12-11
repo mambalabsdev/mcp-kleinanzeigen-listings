@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs Kleinanzeigen Listings actor on Apify. Kleinanzeigen.de listings by keyword or search URL, with price, location, and date.
 
+![Kleinanzeigen Listings output sample](docs/screenshots/kleinanzeigen-listings.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
